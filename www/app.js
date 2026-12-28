@@ -172,19 +172,20 @@
   }
 
   /* ---------- photo ---------- */
-  async function shrink(file, max) {
+  async function shrink(file, max, quality) {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
     const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas');
     c.width = Math.round(bmp.width * k);
     c.height = Math.round(bmp.height * k);
     const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
     g.fillStyle = '#fff';
     g.fillRect(0, 0, c.width, c.height);
     g.drawImage(bmp, 0, 0, c.width, c.height);
     bmp.close();
     return new Promise(function (resolve, reject) {
-      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('photo')); }, 'image/jpeg', 0.82);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('photo')); }, 'image/jpeg', quality);
     });
   }
 
@@ -193,8 +194,9 @@
     e.target.value = '';
     if (!file) return;
     try {
-      const photo = await shrink(file, 1280);
-      const thumb = await shrink(photo, 360);
+      // Badi photo: share/dikhane ke liye saaf. Thumb: list ke liye halki.
+      const photo = await shrink(file, 1600, 0.88);
+      const thumb = await shrink(photo, 540, 0.85);
       if ($('editor').hidden) openEditor(null);
       editing.photo = photo;
       editing.thumb = thumb;

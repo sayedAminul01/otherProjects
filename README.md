@@ -4,6 +4,7 @@ Store owner ke liye: product ki photo khincho, naam / price / stock likho, aur 1
 Data sirf phone me rehta hai, internet ke bina chalta hai, login nahi.
 
 ## Features
+- Photo save hote waqt apne aap compress hoti hai (lambi side 1600px), saaf dikhti hai
 - Camera ya gallery se photo, naam, price, stock, category, "kahan rakha hai"
 - 1-2 akshar se suggestion, ek spelling galti maaf, Hindi naam bhi
 - Ek tap me sirf photo share; price aur stock bhejna optional
