@@ -15,7 +15,13 @@ Data sirf phone me rehta hai, internet ke bina chalta hai, login nahi.
 - Voice search: sirf browser me, jahan supported ho (APK me nahi)
 
 ## Web app
-`www/` folder ko kisi bhi HTTPS hosting par daal do. Phone me Chrome se kholo, phir "Add to Home screen".
+Live: https://dukaan-photo.has2356789.workers.dev (phone me Chrome se kholo, phir "Add to Home screen").
+
+Cloudflare par dobara deploy (`CLOUDFLARE_API_TOKEN` aur `CLOUDFLARE_ACCOUNT_ID` set karke):
+
+```bash
+npx wrangler deploy
+```
 
 Computer par chalane ke liye:
 

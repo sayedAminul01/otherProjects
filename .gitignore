@@ -2,3 +2,5 @@ node_modules/
 *.apk
 *.keystore
 *.jks
+cloudflare/worker.js
+.wrangler/

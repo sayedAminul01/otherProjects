@@ -1,0 +1,8 @@
+{
+  "name": "dukaan-photo",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node cloudflare/build.js" },
+  "workers_dev": true,
+  "preview_urls": false
+}

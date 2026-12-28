@@ -1,6 +1,6 @@
 /* Internet na ho tab bhi app khule. Online hone par nayi files le leta hai. */
 const CACHE = 'dukaan-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'search.js', 'db.js', 'app.js',
+const FILES = ['./', 'styles.css', 'search.js', 'db.js', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
