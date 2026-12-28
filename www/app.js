@@ -102,10 +102,11 @@
     img.onclick = tap;
     const title = el('div', 't', p.name);
     title.onclick = tap;
-    const bits = [];
-    if (has(p.price)) bits.push(money(p.price));
-    if (has(p.stock)) bits.push(p.stock === 0 ? 'Out of stock' : 'Stock ' + p.stock);
-    const sub = el('div', 's' + (has(p.stock) && p.stock <= LOW ? ' low' : ''), bits.join(' · '));
+    const sub = el('div', 's');
+    if (has(p.price)) sub.append(el('b', '', money(p.price)));
+    if (has(p.stock)) {
+      sub.append(el('span', 'badge' + (p.stock <= LOW ? ' low' : ''), p.stock === 0 ? 'Out of stock' : 'Stock ' + p.stock));
+    }
     c.append(img, title, sub);
     if (!selected) {
       const b = el('button', '', '📤 Send photo');
@@ -459,7 +460,7 @@
   };
   $('backup').onclick = async function () {
     if (!products.length) return toast('No products yet');
-    const name = 'dukaan-backup-' + new Date().toISOString().slice(0, 10) + '.txt';
+    const name = 'shop-photo-backup-' + new Date().toISOString().slice(0, 10) + '.txt';
     toast('Creating backup...');
     try {
       if (native) {
@@ -541,6 +542,19 @@
     back();
     toast(n + ' products restored ✓');
   };
+
+  /* ---------- light / dark ---------- */
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('themeBtn').setAttribute('aria-pressed', String(theme === 'dark'));
+    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#10201e' : '#0f766e';
+  }
+  $('themeBtn').onclick = function () {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* lasts until the app closes */ }
+  };
+  setTheme(document.documentElement.dataset.theme);
 
   /* ---------- start ---------- */
   DB.all().then(function (list) {

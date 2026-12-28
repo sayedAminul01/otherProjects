@@ -1,6 +1,6 @@
 {
-  "name": "Dukaan Photo",
-  "short_name": "Dukaan",
+  "name": "Shop Photo",
+  "short_name": "Shop Photo",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f5f4",

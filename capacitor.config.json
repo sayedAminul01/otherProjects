@@ -1,5 +1,6 @@
 {
   "appId": "com.dukaanphoto.app",
-  "appName": "Dukaan Photo",
-  "webDir": "www"
+  "appName": "Shop Photo",
+  "webDir": "www",
+  "plugins": { "SystemBars": { "style": "DARK" } }
 }

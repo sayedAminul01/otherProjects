@@ -1,4 +1,4 @@
-# Dukaan Photo
+# Shop Photo
 
 For store owners: take a photo of a product, add its name, price and stock, then send the photo to a customer after typing just 1-2 characters.
 Data stays on the phone only. Works without internet, no login.
@@ -11,6 +11,7 @@ Data stays on the phone only. Works without internet, no login.
 - Send several photos at once, "Show to customer" (full screen, no price)
 - Stock − / +, low stock list, total stock value
 - Backup and restore
+- Light and dark mode (follows the phone, or tap the button at the top)
 - Android: long-press the app icon for "New product" and "Search" shortcuts
 - Voice search: browser only, where supported (not in the APK)
 
