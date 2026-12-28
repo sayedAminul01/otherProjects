@@ -1,8 +1,8 @@
-/* Product search: 1-2 akshar se hi suggestion. Browser aur Node dono me chalta hai. */
+/* Product search with suggestions from 1-2 characters. Runs in the browser and in Node. */
 (function (root) {
   'use strict';
 
-  // Sirf Latin accents hataye jaate hain; Hindi ki matra waise hi rehti hai.
+  // Strip Latin accents only, so vowel signs in other scripts stay intact.
   function norm(s) {
     return String(s || '')
       .normalize('NFKD')
@@ -13,7 +13,7 @@
       .trim();
   }
 
-  // Ek galti (galat, chhuta ya extra akshar, ya do akshar ulte) maaf.
+  // Forgive one typo: wrong, missing, extra or swapped characters.
   function oneEdit(a, b) {
     if (a === b) return true;
     if (Math.abs(a.length - b.length) > 1) return false;
@@ -26,7 +26,7 @@
     return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
   }
 
-  // Ek type kiya hua shabd product se kitna milta hai (0 = nahi milta).
+  // How well one typed word matches the product (0 = no match).
   function tokenScore(t, words, joined) {
     let best = 0;
     words.forEach(function (w, i) {
@@ -50,7 +50,7 @@
     for (const t of q.split(' ')) {
       const s = tokenScore(t, words, joined);
       if (!s) {
-        // Pehle akshar: "at" => "Apollo Tyre"
+        // Initials: "at" => "Apollo Tyre"
         const initials = words.map(function (w) { return w[0]; }).join('');
         const flat = q.replace(/ /g, '');
         return flat.length > 1 && initials.startsWith(flat) ? 25 : 0;

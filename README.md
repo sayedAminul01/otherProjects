@@ -1,36 +1,36 @@
 # Dukaan Photo
 
-Store owner ke liye: product ki photo khincho, naam / price / stock likho, aur 1-2 akshar type karke turant customer ko photo bhejo.
-Data sirf phone me rehta hai, internet ke bina chalta hai, login nahi.
+For store owners: take a photo of a product, add its name, price and stock, then send the photo to a customer after typing just 1-2 characters.
+Data stays on the phone only. Works without internet, no login.
 
 ## Features
-- Photo save hote waqt apne aap compress hoti hai (lambi side 1600px), saaf dikhti hai
-- Camera ya gallery se photo, naam, price, stock, category, "kahan rakha hai"
-- 1-2 akshar se suggestion, ek spelling galti maaf, Hindi naam bhi
-- Ek tap me sirf photo share; price aur stock bhejna optional
-- Kai photo ek saath bhejna, "Customer ko dikhao" (full screen, bina price)
-- Stock − / +, kam stock list, total stock ki keemat
-- Backup aur restore
-- Android: app icon dabaye rakho to "Naya product" aur "Search" shortcut
-- Voice search: sirf browser me, jahan supported ho (APK me nahi)
+- Photo from camera or gallery, name, price, stock, category, location
+- Photos are compressed automatically on save (longest side 1600px) and stay sharp
+- Suggestions from 1-2 characters, forgives one spelling mistake
+- Share the photo only in one tap; price and stock are optional
+- Send several photos at once, "Show to customer" (full screen, no price)
+- Stock − / +, low stock list, total stock value
+- Backup and restore
+- Android: long-press the app icon for "New product" and "Search" shortcuts
+- Voice search: browser only, where supported (not in the APK)
 
 ## Web app
-Live: https://dukaan-photo.has2356789.workers.dev (phone me Chrome se kholo, phir "Add to Home screen").
+Live: https://dukaan-photo.has2356789.workers.dev (open in Chrome on the phone, then "Add to Home screen").
 
-Cloudflare par dobara deploy (`CLOUDFLARE_API_TOKEN` aur `CLOUDFLARE_ACCOUNT_ID` set karke):
+Deploy again (with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` set):
 
 ```bash
 npx wrangler deploy
 ```
 
-Computer par chalane ke liye:
+Run on a computer:
 
 ```bash
 npx serve www
 ```
 
 ## Android APK
-Chahiye: Node 22+, JDK 21, Android SDK (platform 36).
+Needs: Node 22+, JDK 21, Android SDK (platform 36).
 
 ```bash
 npm install
@@ -40,8 +40,8 @@ npm install
 npm run apk
 ```
 
-APK yahan banegi: `android/app/build/outputs/apk/debug/app-debug.apk`.
-Ye debug APK testing ke liye hai. Play Store ke liye signed release build chahiye.
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+This is a debug APK for testing. The Play Store needs a signed release build.
 
 ## Test
 

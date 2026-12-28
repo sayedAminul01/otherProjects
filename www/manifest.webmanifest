@@ -10,7 +10,7 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Naya product", "url": "./?action=add" },
+    { "name": "New product", "url": "./?action=add" },
     { "name": "Search", "url": "./?action=search" }
   ]
 }

@@ -1,4 +1,4 @@
-/* Saara data isi phone me (IndexedDB) rehta hai - internet ki zarurat nahi. */
+/* All data stays on this device (IndexedDB); no internet needed. */
 (function () {
   'use strict';
   let dbp;
@@ -8,8 +8,8 @@
       dbp = new Promise(function (resolve, reject) {
         const r = indexedDB.open('dukaan', 1);
         r.onupgradeneeded = function () {
-          r.result.createObjectStore('products', { keyPath: 'id' }); // naam, price, thumb
-          r.result.createObjectStore('photos'); // badi photo, key = product id
+          r.result.createObjectStore('products', { keyPath: 'id' }); // name, price, thumbnail
+          r.result.createObjectStore('photos'); // full photo, key = product id
         };
         r.onsuccess = function () { resolve(r.result); };
         r.onerror = function () { dbp = null; reject(r.error); };

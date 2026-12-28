@@ -3,18 +3,18 @@
   const $ = function (id) { return document.getElementById(id); };
   const native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   const plugins = native ? window.Capacitor.Plugins : {};
-  const LOW = 2; // itna ya isse kam stock = "kam stock"
+  const LOW = 2; // stock at or below this is "low stock"
 
   let products = [];
   let category = '';
   let lowOnly = false;
-  let selected = null; // Set jab kai photo chun rahe ho
+  let selected = null; // a Set while picking several photos
   let editing = null; // { product, photo, thumb }
-  let current = null; // detail screen wala product
-  const stack = []; // khuli hui screens
-  const urls = {}; // screen ki photo ke object URL
+  let current = null; // product on the detail screen
+  const stack = []; // open screens
+  const urls = {}; // object URLs of on-screen photos
 
-  /* ---------- chhote helpers ---------- */
+  /* ---------- helpers ---------- */
   function toast(msg) {
     const t = $('toast');
     t.textContent = msg;
@@ -39,7 +39,7 @@
     else img.removeAttribute('src');
   }
 
-  /* ---------- screens (phone ka back button bhi kaam kare) ---------- */
+  /* ---------- screens (the phone's back button works too) ---------- */
   function openScreen(id) {
     $(id).hidden = false;
     $(id).scrollTop = 0;
@@ -64,10 +64,10 @@
     });
   }
 
-  /* ---------- shortcut se khulne par ---------- */
+  /* ---------- opened from a shortcut ---------- */
   function runAction(action) {
-    if (stack.length) return; // koi screen khuli hai to use mat chhedo
-    if (action === 'add') openEditor(null); // camera ke liye ek tap chahiye
+    if (stack.length) return; // leave an open screen alone
+    if (action === 'add') openEditor(null); // the camera needs one tap
     else if (action === 'search') $('q').focus();
   }
   const actionOf = function (url) { return String(url || '').replace(/^dukaan:\/\//, ''); };
@@ -104,11 +104,11 @@
     title.onclick = tap;
     const bits = [];
     if (has(p.price)) bits.push(money(p.price));
-    if (has(p.stock)) bits.push(p.stock === 0 ? 'Khatam' : 'Stock ' + p.stock);
+    if (has(p.stock)) bits.push(p.stock === 0 ? 'Out of stock' : 'Stock ' + p.stock);
     const sub = el('div', 's' + (has(p.stock) && p.stock <= LOW ? ' low' : ''), bits.join(' · '));
     c.append(img, title, sub);
     if (!selected) {
-      const b = el('button', '', '📤 Photo bhejo');
+      const b = el('button', '', '📤 Send photo');
       b.onclick = function () { share([p]); };
       c.append(b);
     }
@@ -120,7 +120,7 @@
     const list = visible();
     $('grid').replaceChildren(...list.map(card));
 
-    // Poora naam suggestion: 1-2 akshar likhte hi
+    // Full-name suggestions from the first 1-2 characters
     $('suggest').replaceChildren(...(q ? list.slice(0, 6) : [])
       .filter(function (p) { return Search.norm(p.name) !== Search.norm(q); })
       .map(function (p) {
@@ -133,21 +133,21 @@
     if (category && !cats.includes(category)) category = '';
     const chips = cats.length ? [''].concat(cats) : [];
     const chipEls = chips.map(function (name) {
-      const b = el('button', name === category ? 'on' : '', name || 'Sab');
+      const b = el('button', name === category ? 'on' : '', name || 'All');
       b.onclick = function () { category = name; render(); };
       return b;
     });
     if (lowOnly) {
-      const b = el('button', 'on', 'Kam stock ✕');
+      const b = el('button', 'on', 'Low stock ✕');
       b.onclick = function () { lowOnly = false; render(); };
       chipEls.unshift(b);
     }
     $('chips').replaceChildren(...chipEls);
 
     $('empty').textContent = list.length ? ''
-      : !products.length ? 'Abhi koi product nahi hai. Neeche "📷 Naya product" dabao, photo khincho aur naam likho.'
-        : 'Ye product nahi mila.';
-    $('selCount').textContent = selected ? selected.size + ' chune' : '';
+      : !products.length ? 'No products yet. Tap "📷 New product" below, take a photo and type the name.'
+        : 'No matching product.';
+    $('selCount').textContent = selected ? selected.size + ' selected' : '';
   }
   $('q').addEventListener('input', render);
   $('q').addEventListener('keydown', function (e) {
@@ -158,7 +158,7 @@
     }
   });
 
-  /* ---------- voice search (jahan phone support kare) ---------- */
+  /* ---------- voice search (where the phone supports it) ---------- */
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (Speech && !native) {
     $('voice').hidden = false;
@@ -166,7 +166,7 @@
       const r = new Speech();
       r.lang = 'en-IN';
       r.onresult = function (e) { $('q').value = e.results[0][0].transcript; render(); };
-      r.onerror = function () { toast('Awaaz samajh nahi aayi'); };
+      r.onerror = function () { toast('Could not understand, try again'); };
       r.start();
     };
   }
@@ -194,7 +194,7 @@
     e.target.value = '';
     if (!file) return;
     try {
-      // Badi photo: share/dikhane ke liye saaf. Thumb: list ke liye halki.
+      // Full photo: sharp, for showing and sharing. Thumbnail: light, for the list.
       const photo = await shrink(file, 1600, 0.88);
       const thumb = await shrink(photo, 540, 0.85);
       if ($('editor').hidden) openEditor(null);
@@ -202,7 +202,7 @@
       editing.thumb = thumb;
       showPreview(photo);
     } catch (err) {
-      toast('Photo nahi khul payi, dobara try karo');
+      toast('Could not open the photo, try again');
     }
   }
   $('camera').onchange = takePhoto;
@@ -226,7 +226,7 @@
   }
   function openEditor(p) {
     editing = { product: p, photo: null, thumb: null };
-    $('editorTitle').textContent = p ? 'Product edit karo' : 'Naya product';
+    $('editorTitle').textContent = p ? 'Edit product' : 'New product';
     $('form').reset();
     $('dup').hidden = true;
     if (p) {
@@ -245,7 +245,7 @@
   }
   function newProduct() {
     openEditor(null);
-    $('camera').click(); // ek tap me seedha camera
+    $('camera').click(); // straight to the camera in one tap
   }
   $('addBtn').onclick = newProduct;
 
@@ -255,7 +255,7 @@
       return Search.norm(p.name) === n && p !== editing.product;
     });
     $('dup').hidden = !d;
-    if (d) $('dup').textContent = '"' + d.name + '" pehle se hai.';
+    if (d) $('dup').textContent = '"' + d.name + '" already exists.';
   });
 
   let saving = false;
@@ -263,7 +263,7 @@
     e.preventDefault();
     if (saving) return;
     const name = $('fName').value.trim();
-    if (!name) { toast('Product ka naam likho'); $('fName').focus(); return; }
+    if (!name) { toast('Enter the product name'); $('fName').focus(); return; }
     saving = true;
     const next = e.submitter && e.submitter.dataset.next;
     const old = editing.product;
@@ -278,7 +278,7 @@
     try {
       await DB.save(p, editing.photo);
     } catch (err) {
-      toast('Save nahi hua. Phone me jagah check karo.');
+      toast('Not saved. Check the free space on your phone.');
       return;
     } finally {
       saving = false;
@@ -286,7 +286,7 @@
     if (old) Object.assign(old, p);
     else products.push(p);
     render();
-    toast('Save ho gaya ✓');
+    toast('Saved ✓');
     if (next) newProduct();
     else {
       if (old && current === old) showDetail(old);
@@ -298,9 +298,9 @@
   async function showDetail(p) {
     current = p;
     $('dName').textContent = p.name;
-    $('dPrice').textContent = has(p.price) ? money(p.price) : 'Price nahi likha';
+    $('dPrice').textContent = has(p.price) ? money(p.price) : 'No price added';
     $('dMeta').textContent = [p.category, p.place && '📍 ' + p.place].filter(Boolean).join(' · ');
-    $('dStock').textContent = !has(p.stock) ? 'Stock nahi likha' : p.stock === 0 ? 'Khatam ho gaya' : 'Stock: ' + p.stock;
+    $('dStock').textContent = !has(p.stock) ? 'No stock added' : p.stock === 0 ? 'Out of stock' : 'Stock: ' + p.stock;
     setImage($('dPhoto'), p.thumb);
     const full = await DB.photo(p.id);
     if (current === p && full) setImage($('dPhoto'), full);
@@ -333,13 +333,13 @@
   };
   $('dShow').onclick = async function () {
     const blob = await DB.photo(current.id);
-    if (!blob) return toast('Is product ki photo nahi hai');
+    if (!blob) return toast('This product has no photo');
     setImage($('showPhoto'), blob);
     openScreen('show');
   };
   $('dDelete').onclick = async function () {
     const p = current;
-    if (!confirm('"' + p.name + '" delete karna hai?')) return;
+    if (!confirm('Delete "' + p.name + '"?')) return;
     await DB.remove(p.id);
     products = products.filter(function (x) { return x !== p; });
     render();
@@ -348,7 +348,7 @@
 
   /* ---------- share ---------- */
   function caption(list, inc) {
-    if (!inc.price && !inc.stock) return ''; // default: sirf photo
+    if (!inc.price && !inc.stock) return ''; // default: photo only
     return list.map(function (p) {
       const bits = [p.name];
       if (inc.price && has(p.price)) bits.push('Price: ' + money(p.price));
@@ -386,7 +386,7 @@
       await navigator.share(data);
       return;
     }
-    // Computer / purana browser: photo download kar do
+    // Computer or old browser: download the photo instead
     list.forEach(function (f) {
       const a = el('a');
       a.href = URL.createObjectURL(f);
@@ -394,7 +394,7 @@
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
     });
-    toast('Yahan share nahi hota, photo download ho gayi');
+    toast('Sharing is not supported here, photo downloaded');
   }
 
   async function share(list, inc) {
@@ -404,15 +404,15 @@
         const blob = await DB.photo(list[i].id);
         if (blob) files.push({ name: safeName(list[i].name) + '-' + (i + 1) + '.jpg', blob: blob });
       }
-      if (!files.length) return toast('Photo nahi hai. Edit karke photo lagao.');
+      if (!files.length) return toast('No photo. Tap Edit to add one.');
       await sendFiles(files, caption(list, inc || {}));
       list.forEach(touch);
     } catch (err) {
-      if (!/abort|cancel/i.test(err.name + ' ' + err.message)) toast('Share nahi hua, dobara try karo');
+      if (!/abort|cancel/i.test(err.name + ' ' + err.message)) toast('Could not share, try again');
     }
   }
 
-  /* ---------- kai photo ek saath ---------- */
+  /* ---------- several photos at once ---------- */
   function toggleSelect(p) {
     selected.has(p.id) ? selected.delete(p.id) : selected.add(p.id);
     render();
@@ -432,7 +432,7 @@
   };
   $('selCancel').onclick = endSelect;
   $('selShare').onclick = async function () {
-    if (!selected.size) return toast('Pehle product chuno');
+    if (!selected.size) return toast('Select a product first');
     await share(products.filter(function (p) { return selected.has(p.id); }));
     endSelect();
   };
@@ -441,8 +441,8 @@
   $('menuBtn').onclick = function () {
     const low = products.filter(function (p) { return has(p.stock) && p.stock <= LOW; }).length;
     const value = products.reduce(function (s, p) { return s + (p.price || 0) * (p.stock || 0); }, 0);
-    $('stats').textContent = 'Total product: ' + products.length + '\nKam stock: ' + low +
-      '\nStock ki total keemat: ' + money(value);
+    $('stats').textContent = 'Total products: ' + products.length + '\nLow stock: ' + low +
+      '\nTotal stock value: ' + money(value);
     openScreen('menu');
   };
   $('lowBtn').onclick = function () { lowOnly = true; back(); render(); };
@@ -450,7 +450,7 @@
   const dataUrl = async function (blob) {
     return blob ? 'data:image/jpeg;base64,' + await toBase64(blob) : null;
   };
-  // Backup file: pehli line header, uske baad har line me ek product.
+  // Backup file: a header line, then one product per line.
   const HEADER = JSON.stringify({ app: 'dukaan-photo', version: 1 }) + '\n';
   const line = async function (p) {
     return JSON.stringify(Object.assign({}, p, {
@@ -458,9 +458,9 @@
     })) + '\n';
   };
   $('backup').onclick = async function () {
-    if (!products.length) return toast('Abhi koi product nahi hai');
+    if (!products.length) return toast('No products yet');
     const name = 'dukaan-backup-' + new Date().toISOString().slice(0, 10) + '.txt';
-    toast('Backup ban raha hai...');
+    toast('Creating backup...');
     try {
       if (native) {
         const file = { path: name, directory: 'CACHE', encoding: 'utf8' };
@@ -479,7 +479,7 @@
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
     } catch (err) {
-      if (!/abort|cancel/i.test(err.name + ' ' + err.message)) toast('Backup nahi bana');
+      if (!/abort|cancel/i.test(err.name + ' ' + err.message)) toast('Backup failed');
     }
   };
 
@@ -537,9 +537,9 @@
     }
     products = await DB.all();
     render();
-    if (!ok) return toast(n ? 'File adhoori hai: ' + n + ' product hi aaye' : 'Ye backup file sahi nahi hai');
+    if (!ok) return toast(n ? 'File is incomplete: only ' + n + ' products restored' : 'This is not a valid backup file');
     back();
-    toast(n + ' product wapas aa gaye ✓');
+    toast(n + ' products restored ✓');
   };
 
   /* ---------- start ---------- */
@@ -552,7 +552,7 @@
       plugins.App.addListener('appUrlOpen', function (r) { runAction(actionOf(r.url)); });
     }
   }).catch(function () {
-    $('empty').textContent = 'Data nahi khul raha. Private/incognito mode band karke dobara kholo.';
+    $('empty').textContent = 'Cannot open your data. Turn off private/incognito mode and reopen.';
   });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

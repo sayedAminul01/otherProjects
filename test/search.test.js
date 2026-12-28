@@ -11,25 +11,25 @@ const list = [
 ];
 const top = (q) => (search(q, list)[0] || {}).name;
 
-test('ek-do akshar se product milta hai', () => {
+test('finds a product from one or two characters', () => {
   assert.strictEqual(top('a'), 'Apollo Tyre 90/90-12');
   assert.strictEqual(top('mr'), 'MRF Zapper Tyre');
   assert.strictEqual(top('bu'), 'Havells LED Bulb 9W');
 });
-test('beech ka shabd, category, initials aur size', () => {
+test('middle word, category, initials and size', () => {
   assert.strictEqual(top('cream'), 'Lakme Face Cream');
   assert.strictEqual(top('elect'), 'Havells LED Bulb 9W');
   assert.strictEqual(top('lfc'), 'Lakme Face Cream');
   assert.strictEqual(top('90'), 'Apollo Tyre 90/90-12');
 });
-test('spelling ki ek galti maaf', () => {
+test('forgives one typo', () => {
   assert.strictEqual(top('zaper'), 'MRF Zapper Tyre');
   assert.strictEqual(top('havels'), 'Havells LED Bulb 9W');
 });
-test('Hindi naam', () => {
+test('non-Latin names', () => {
   assert.strictEqual(top('पं'), 'पंखा Regulator');
 });
-test('galat ya khali search par kuch nahi', () => {
+test('no results for a wrong or empty search', () => {
   assert.deepStrictEqual(search('xyz', list), []);
   assert.deepStrictEqual(search('  ', list), []);
 });

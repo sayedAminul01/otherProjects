@@ -1,4 +1,4 @@
-// www/ ki saari files ko ek Worker (cloudflare/worker.js) me daalta hai.
+// Bundles every file in www/ into one Worker (cloudflare/worker.js).
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', 'www');
@@ -11,7 +11,7 @@ for (const name of fs.readdirSync(root, { recursive: true })) {
   const full = path.join(root, name);
   if (!fs.statSync(full).isFile()) continue;
   const type = types[path.extname(name)];
-  if (!type) throw new Error('Is file ka type pata nahi: ' + name);
+  if (!type) throw new Error('Unknown file type: ' + name);
   const url = name === 'index.html' ? '/' : '/' + name.split(path.sep).join('/');
   files[url] = [type, fs.readFileSync(full).toString('base64')];
 }

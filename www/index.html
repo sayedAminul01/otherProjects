@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,8 +12,8 @@
 <body>
 <header>
   <div class="searchbar">
-    <input id="q" type="search" placeholder="Product ka naam likho..." autocomplete="off" aria-label="Product search">
-    <button id="voice" class="icon" aria-label="Bolkar search" hidden>🎤</button>
+    <input id="q" type="search" placeholder="Search product name..." autocomplete="off" aria-label="Product search">
+    <button id="voice" class="icon" aria-label="Voice search" hidden>🎤</button>
     <button id="menuBtn" class="icon" aria-label="Menu">⋮</button>
   </div>
   <div id="suggest" class="suggest"></div>
@@ -25,12 +25,12 @@
   <div id="grid" class="grid"></div>
 </main>
 
-<button id="addBtn" class="fab">📷 Naya product</button>
+<button id="addBtn" class="fab">📷 New product</button>
 
 <div id="selectBar" class="selectbar" hidden>
   <button id="selCancel" class="ghost">Cancel</button>
   <span id="selCount"></span>
-  <button id="selShare" class="primary">Photo bhejo</button>
+  <button id="selShare" class="primary">Send photos</button>
 </div>
 
 <input id="camera" type="file" accept="image/*" capture="environment" hidden>
@@ -38,14 +38,14 @@
 <input id="restoreFile" type="file" accept=".txt,text/plain" hidden>
 
 <section id="editor" class="screen" hidden>
-  <div class="bar"><button class="icon" data-close aria-label="Wapas">←</button><h2 id="editorTitle"></h2></div>
+  <div class="bar"><button class="icon" data-close aria-label="Back">←</button><h2 id="editorTitle"></h2></div>
   <form id="form" novalidate>
-    <div class="preview"><img id="preview" alt="" hidden><span id="noPhoto">Photo nahi hai</span></div>
+    <div class="preview"><img id="preview" alt="" hidden><span id="noPhoto">No photo</span></div>
     <div class="row">
       <button type="button" id="retake">📷 Camera</button>
       <button type="button" id="pick">🖼️ Gallery</button>
     </div>
-    <label>Product ka naam *<input id="fName" required maxlength="120" autocomplete="off" list="names"></label>
+    <label>Product name *<input id="fName" required maxlength="120" autocomplete="off" list="names"></label>
     <datalist id="names"></datalist>
     <p id="dup" class="warn" hidden></p>
     <div class="row">
@@ -54,17 +54,17 @@
     </div>
     <div class="row">
       <label>Category<input id="fCategory" maxlength="60" list="cats" placeholder="Tyre, Cream..."></label>
-      <label>Kahan rakha hai<input id="fPlace" maxlength="60" placeholder="Rack 2"></label>
+      <label>Location<input id="fPlace" maxlength="60" placeholder="Rack 2"></label>
     </div>
     <datalist id="cats"></datalist>
-    <button type="submit" class="primary" data-next="1">Save + agla photo</button>
+    <button type="submit" class="primary" data-next="1">Save + next photo</button>
     <button type="submit" class="ghost">Save</button>
   </form>
 </section>
 
 <section id="detail" class="screen" hidden>
   <div class="bar">
-    <button class="icon" data-close aria-label="Wapas">←</button><h2 id="dName"></h2>
+    <button class="icon" data-close aria-label="Back">←</button><h2 id="dName"></h2>
     <button id="dEdit" class="ghost">Edit</button>
   </div>
   <img id="dPhoto" class="big" alt="">
@@ -72,16 +72,16 @@
     <div class="price" id="dPrice"></div>
     <div class="meta" id="dMeta"></div>
     <div class="stockrow">
-      <button id="minus" aria-label="Ek kam">−</button>
+      <button id="minus" aria-label="One less">−</button>
       <span id="dStock"></span>
-      <button id="plus" aria-label="Ek zyada">+</button>
+      <button id="plus" aria-label="One more">+</button>
     </div>
   </div>
   <div class="sharebox">
-    <label class="check"><input type="checkbox" id="incPrice"> Price bhi bhejo</label>
-    <label class="check"><input type="checkbox" id="incStock"> Stock bhi bhejo</label>
-    <button id="dShare" class="primary">📤 Customer ko bhejo</button>
-    <button id="dShow" class="ghost">👁️ Customer ko dikhao (sirf photo)</button>
+    <label class="check"><input type="checkbox" id="incPrice"> Include price</label>
+    <label class="check"><input type="checkbox" id="incStock"> Include stock</label>
+    <button id="dShare" class="primary">📤 Send to customer</button>
+    <button id="dShow" class="ghost">👁️ Show to customer (photo only)</button>
     <button id="dDelete" class="danger">Delete</button>
   </div>
 </section>
@@ -89,14 +89,14 @@
 <section id="show" class="screen show" hidden><img id="showPhoto" alt="Product photo" data-close></section>
 
 <section id="menu" class="screen" hidden>
-  <div class="bar"><button class="icon" data-close aria-label="Wapas">←</button><h2>Menu</h2></div>
+  <div class="bar"><button class="icon" data-close aria-label="Back">←</button><h2>Menu</h2></div>
   <div class="menu">
     <div id="stats" class="stats"></div>
-    <button id="selectMode">✅ Kai photo ek saath bhejo</button>
-    <button id="lowBtn">⚠️ Kam stock wale dekho</button>
-    <button id="backup">💾 Backup banao</button>
-    <button id="restore">♻️ Backup wapas lao</button>
-    <p class="hint">Data sirf isi phone me rehta hai. Phone kharab ya app delete hone par data na jaye, isliye har hafte backup banakar Drive ya WhatsApp par rakho.</p>
+    <button id="selectMode">✅ Send multiple photos</button>
+    <button id="lowBtn">⚠️ View low stock</button>
+    <button id="backup">💾 Create backup</button>
+    <button id="restore">♻️ Restore backup</button>
+    <p class="hint">Your data is stored only on this phone. So that you do not lose it if the phone breaks or the app is removed, create a backup every week and keep it on Drive or WhatsApp.</p>
   </div>
 </section>
 
