@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dukaan Photo</string>
+    <string name="title_activity_main">Dukaan Photo</string>
+    <string name="package_name">com.dukaanphoto.app</string>
+    <string name="custom_url_scheme">com.dukaanphoto.app</string>
+    <string name="sc_add">Naya product</string>
+    <string name="sc_search">Search</string>
+</resources>
