@@ -38,6 +38,7 @@ header { position: sticky; top: 0; z-index: 5; padding: calc(10px + var(--safe-a
 .searchbar .icon { background: transparent; color: var(--text); }
 .suggest, .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .suggest:not(:empty), .chips:not(:empty) { margin-top: 10px; }
+.suggest button { color: var(--text); }
 .suggest button, .chips button { white-space: nowrap; min-height: 36px; padding: 4px 14px; border-radius: 99px; border: 0; }
 .chips button { background: rgba(255, 255, 255, .14); color: #fff; }
 .chips button.on { background: #fff; color: #0f766e; font-weight: 700; }

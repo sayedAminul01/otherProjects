@@ -1,5 +1,5 @@
 /* Opens offline; fetches fresh files when online. */
-const CACHE = 'dukaan-v3';
+const CACHE = 'dukaan-v4';
 const FILES = ['./', 'styles.css', 'search.js', 'db.js', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
